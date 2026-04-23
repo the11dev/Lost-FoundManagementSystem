@@ -52,10 +52,10 @@ const Login = () => {
           {/* Header */}
           <div className="auth-header">
             <div className="auth-icon">
-              <i className="bi bi-mortarboard-fill"></i>
+              <i className="bi bi-search-heart-fill"></i>
             </div>
             <h1 className="auth-title">Welcome Back</h1>
-            <p className="auth-subtitle">Sign in to your student portal</p>
+            <p className="auth-subtitle">Sign in to Lost &amp; Found portal</p>
           </div>
 
           {/* Alert */}

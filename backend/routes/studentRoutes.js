@@ -11,10 +11,10 @@ const router = express.Router();
 // ─────────────────────────────────────────────
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password, course } = req.body;
+    const { name, email, password } = req.body;
 
     // Validate required fields
-    if (!name || !email || !password || !course) {
+    if (!name || !email || !password) {
       return res.status(400).json({ message: "All fields are required." });
     }
 
@@ -22,16 +22,10 @@ router.post("/register", async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const student = new Student({
-      name,
-      email,
-      password: hashedPassword,
-      course,
-    });
-
+    const student = new Student({ name, email, password: hashedPassword });
     await student.save();
-    console.log(`✅ New student registered: ${email}`);
 
+    console.log(`✅ New student registered: ${email}`);
     return res.status(201).json({ message: "Registration successful! Please log in." });
   } catch (error) {
     console.error("❌ Register error:", error.message);
@@ -81,7 +75,6 @@ router.post("/login", async (req, res) => {
         id: student._id,
         name: student.name,
         email: student.email,
-        course: student.course,
       },
     });
   } catch (error) {
@@ -105,75 +98,6 @@ router.get("/dashboard", authMiddleware, async (req, res) => {
     return res.status(200).json({ student });
   } catch (error) {
     console.error("❌ Dashboard error:", error.message);
-    return res.status(500).json({ message: "Server error. Please try again." });
-  }
-});
-
-// ─────────────────────────────────────────────
-// PUT /api/update-password — Protected: update password
-// ─────────────────────────────────────────────
-router.put("/update-password", authMiddleware, async (req, res) => {
-  try {
-    const { oldPassword, newPassword } = req.body;
-
-    if (!oldPassword || !newPassword) {
-      return res.status(400).json({ message: "Old and new password are required." });
-    }
-
-    if (newPassword.length < 6) {
-      return res.status(400).json({ message: "New password must be at least 6 characters." });
-    }
-
-    const student = await Student.findById(req.user.id);
-    if (!student) {
-      return res.status(404).json({ message: "Student not found." });
-    }
-
-    const isMatch = await bcrypt.compare(oldPassword, student.password);
-    if (!isMatch) {
-      return res.status(401).json({ message: "Old password is incorrect." });
-    }
-
-    const salt = await bcrypt.genSalt(10);
-    student.password = await bcrypt.hash(newPassword, salt);
-    await student.save();
-
-    console.log(`🔑 Password updated for: ${student.email}`);
-    return res.status(200).json({ message: "Password updated successfully!" });
-  } catch (error) {
-    console.error("❌ Update password error:", error.message);
-    return res.status(500).json({ message: "Server error. Please try again." });
-  }
-});
-
-// ─────────────────────────────────────────────
-// PUT /api/update-course — Protected: update course
-// ─────────────────────────────────────────────
-router.put("/update-course", authMiddleware, async (req, res) => {
-  try {
-    const { course } = req.body;
-
-    if (!course) {
-      return res.status(400).json({ message: "Course field is required." });
-    }
-
-    const student = await Student.findByIdAndUpdate(
-      req.user.id,
-      { course },
-      { new: true, runValidators: true }
-    ).select("-password");
-
-    if (!student) {
-      return res.status(404).json({ message: "Student not found." });
-    }
-
-    console.log(`📚 Course updated for: ${student.email} → ${course}`);
-    return res.status(200).json({
-      message: "Course updated successfully!",
-      student,
-    });
-  } catch (error) {
-    console.error("❌ Update course error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });

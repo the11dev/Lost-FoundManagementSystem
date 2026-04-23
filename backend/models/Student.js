@@ -19,11 +19,6 @@ const StudentSchema = new mongoose.Schema(
       required: [true, "Password is required"],
       minlength: 6,
     },
-    course: {
-      type: String,
-      required: [true, "Course is required"],
-      trim: true,
-    },
   },
   { timestamps: true }
 );

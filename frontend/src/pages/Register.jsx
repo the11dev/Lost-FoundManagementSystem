@@ -2,28 +2,10 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 
-const COURSES = [
-  "Computer Science",
-  "Information Technology",
-  "Data Science",
-  "Artificial Intelligence",
-  "Cybersecurity",
-  "Software Engineering",
-  "Electronics Engineering",
-  "Mechanical Engineering",
-  "Civil Engineering",
-  "Business Administration",
-];
-
 const Register = () => {
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    course: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -39,10 +21,9 @@ const Register = () => {
     setError("");
     setSuccess("");
 
-    if (!formData.name || !formData.email || !formData.password || !formData.course) {
+    if (!formData.name || !formData.email || !formData.password) {
       return setError("All fields are required.");
     }
-
     if (formData.password.length < 6) {
       return setError("Password must be at least 6 characters.");
     }
@@ -76,7 +57,7 @@ const Register = () => {
               <i className="bi bi-person-plus-fill"></i>
             </div>
             <h1 className="auth-title">Create Account</h1>
-            <p className="auth-subtitle">Join our student portal today</p>
+            <p className="auth-subtitle">Join the Lost &amp; Found portal</p>
           </div>
 
           {/* Alerts */}
@@ -127,7 +108,7 @@ const Register = () => {
               </label>
             </div>
 
-            <div className="form-floating mb-3">
+            <div className="form-floating mb-4">
               <input
                 type="password"
                 className="form-control"
@@ -140,25 +121,6 @@ const Register = () => {
               />
               <label htmlFor="reg-password">
                 <i className="bi bi-lock me-2"></i>Password (min 6 chars)
-              </label>
-            </div>
-
-            <div className="form-floating mb-4">
-              <select
-                className="form-select"
-                id="reg-course"
-                name="course"
-                value={formData.course}
-                onChange={handleChange}
-                required
-              >
-                <option value="">Choose your course...</option>
-                {COURSES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              <label htmlFor="reg-course">
-                <i className="bi bi-book me-2"></i>Course
               </label>
             </div>
 
