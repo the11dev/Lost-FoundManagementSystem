@@ -4,38 +4,30 @@ import api from "../api/axios";
 
 const Register = () => {
   const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    setError("");
-    setSuccess("");
+    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+    setError(""); setSuccess("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
-
-    if (!formData.name || !formData.email || !formData.password) {
+    if (!form.name || !form.email || !form.password)
       return setError("All fields are required.");
-    }
-    if (formData.password.length < 6) {
+    if (form.password.length < 6)
       return setError("Password must be at least 6 characters.");
-    }
 
     setLoading(true);
     try {
-      const res = await api.post("/register", formData);
-      setSuccess(res.data.message + " Redirecting to login...");
+      const res = await api.post("/register", form);
+      setSuccess(res.data.message + " Redirecting to login…");
       setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
-      const msg = err.response?.data?.message || "Registration failed. Please try again.";
-      setError(msg);
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -43,109 +35,78 @@ const Register = () => {
 
   return (
     <div className="auth-page">
-      <div className="auth-bg-shapes">
-        <div className="shape shape-1"></div>
-        <div className="shape shape-2"></div>
-        <div className="shape shape-3"></div>
-      </div>
+      <div className="auth-card animate-in">
 
-      <div className="container d-flex justify-content-center align-items-center min-vh-100">
-        <div className="auth-card animate-in">
-          {/* Header */}
-          <div className="auth-header">
-            <div className="auth-icon">
-              <i className="bi bi-person-plus-fill"></i>
-            </div>
-            <h1 className="auth-title">Create Account</h1>
-            <p className="auth-subtitle">Join the Lost &amp; Found portal</p>
+        {/* Brand */}
+        <div className="auth-brand">
+          <div className="auth-brand-icon"><i className="bi bi-search-heart-fill"></i></div>
+          <span className="auth-brand-name">Lost &amp; Found</span>
+        </div>
+
+        <h1 className="auth-heading">Create account</h1>
+        <p className="auth-subheading">Register to report lost or found items on campus.</p>
+
+        {/* Alerts */}
+        {error && (
+          <div className="auth-alert auth-alert-danger">
+            <i className="bi bi-exclamation-circle-fill"></i><span>{error}</span>
+          </div>
+        )}
+        {success && (
+          <div className="auth-alert auth-alert-success">
+            <i className="bi bi-check-circle-fill"></i><span>{success}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="form-field">
+            <label htmlFor="reg-name">Full Name</label>
+            <input
+              id="reg-name"
+              type="text"
+              name="name"
+              placeholder="e.g. Riya Sharma"
+              value={form.name}
+              onChange={handleChange}
+              autoComplete="name"
+            />
           </div>
 
-          {/* Alerts */}
-          {error && (
-            <div className="alert alert-danger d-flex align-items-center gap-2" role="alert">
-              <i className="bi bi-exclamation-triangle-fill"></i>
-              <span>{error}</span>
-            </div>
-          )}
-          {success && (
-            <div className="alert alert-success d-flex align-items-center gap-2" role="alert">
-              <i className="bi bi-check-circle-fill"></i>
-              <span>{success}</span>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="form-floating mb-3">
-              <input
-                type="text"
-                className="form-control"
-                id="reg-name"
-                name="name"
-                placeholder="Full Name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="reg-name">
-                <i className="bi bi-person me-2"></i>Full Name
-              </label>
-            </div>
-
-            <div className="form-floating mb-3">
-              <input
-                type="email"
-                className="form-control"
-                id="reg-email"
-                name="email"
-                placeholder="Email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="reg-email">
-                <i className="bi bi-envelope me-2"></i>Email Address
-              </label>
-            </div>
-
-            <div className="form-floating mb-4">
-              <input
-                type="password"
-                className="form-control"
-                id="reg-password"
-                name="password"
-                placeholder="Password"
-                value={formData.password}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="reg-password">
-                <i className="bi bi-lock me-2"></i>Password (min 6 chars)
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              id="reg-submit-btn"
-              className="btn btn-primary auth-btn w-100"
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <span className="spinner-border spinner-border-sm me-2" role="status" />
-                  Creating Account...
-                </>
-              ) : (
-                <>
-                  <i className="bi bi-person-plus me-2"></i>Register
-                </>
-              )}
-            </button>
-          </form>
-
-          <div className="auth-footer">
-            <p>Already have an account? <Link to="/login" className="auth-link">Sign In</Link></p>
+          <div className="form-field">
+            <label htmlFor="reg-email">Email Address</label>
+            <input
+              id="reg-email"
+              type="email"
+              name="email"
+              placeholder="you@college.edu"
+              value={form.email}
+              onChange={handleChange}
+              autoComplete="email"
+            />
           </div>
+
+          <div className="form-field">
+            <label htmlFor="reg-password">Password</label>
+            <input
+              id="reg-password"
+              type="password"
+              name="password"
+              placeholder="Minimum 6 characters"
+              value={form.password}
+              onChange={handleChange}
+              autoComplete="new-password"
+            />
+          </div>
+
+          <button type="submit" id="reg-submit-btn" className="auth-btn" disabled={loading}>
+            {loading
+              ? <><span className="spinner"></span> Creating account…</>
+              : <><i className="bi bi-person-plus"></i> Register</>}
+          </button>
+        </form>
+
+        <div className="auth-footer">
+          Already have an account? <Link to="/login" className="auth-link">Sign in</Link>
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@ router.get("/search", async (req, res) => {
 
     return res.status(200).json({ count: items.length, items });
   } catch (error) {
-    console.error("❌ Search error:", error.message);
+    console.error("Search error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });
@@ -59,10 +59,10 @@ router.post("/", authMiddleware, async (req, res) => {
     await item.save();
     await item.populate("postedBy", "name email");
 
-    console.log(`✅ New item added: ${itemName} [${type}] by user ${req.user.id}`);
+    console.log(`New item added: ${itemName} [${type}] by user ${req.user.id}`);
     return res.status(201).json({ message: "Item reported successfully!", item });
   } catch (error) {
-    console.error("❌ Add item error:", error.message);
+    console.error("Add item error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });
@@ -75,7 +75,7 @@ router.get("/", async (req, res) => {
     const items = await Item.find().sort({ createdAt: -1 }).populate("postedBy", "name email");
     return res.status(200).json({ count: items.length, items });
   } catch (error) {
-    console.error("❌ Get items error:", error.message);
+    console.error("Get items error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });
@@ -91,7 +91,7 @@ router.get("/:id", async (req, res) => {
     }
     return res.status(200).json({ item });
   } catch (error) {
-    console.error("❌ Get item by ID error:", error.message);
+    console.error("Get item by ID error:", error.message);
     if (error.kind === "ObjectId") {
       return res.status(400).json({ message: "Invalid item ID." });
     }
@@ -126,10 +126,10 @@ router.put("/:id", authMiddleware, async (req, res) => {
       { new: true, runValidators: true }
     ).populate("postedBy", "name email");
 
-    console.log(`✏️ Item updated: ${updated.itemName} [${updated.type}]`);
+    console.log(`Item updated: ${updated.itemName} [${updated.type}]`);
     return res.status(200).json({ message: "Item updated successfully!", item: updated });
   } catch (error) {
-    console.error("❌ Update item error:", error.message);
+    console.error("Update item error:", error.message);
     if (error.kind === "ObjectId") {
       return res.status(400).json({ message: "Invalid item ID." });
     }
@@ -154,10 +154,10 @@ router.delete("/:id", authMiddleware, async (req, res) => {
 
     await Item.findByIdAndDelete(req.params.id);
 
-    console.log(`🗑️ Item deleted: ${item.itemName}`);
+    console.log(`Item deleted: ${item.itemName}`);
     return res.status(200).json({ message: "Item deleted successfully!" });
   } catch (error) {
-    console.error("❌ Delete item error:", error.message);
+    console.error("Delete item error:", error.message);
     if (error.kind === "ObjectId") {
       return res.status(400).json({ message: "Invalid item ID." });
     }

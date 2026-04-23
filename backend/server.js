@@ -23,7 +23,7 @@ app.use("/api/items", itemRoutes);
 // ─── Root health check ────────────────────────
 app.get("/", (req, res) => {
   res.json({
-    message: "Lost & Found API is running 🚀",
+    message: "Lost & Found API is running",
     status: "OK",
     endpoints: [
       "POST /api/register",
@@ -46,7 +46,7 @@ app.use((req, res) => {
 
 // ─── Global error handler ─────────────────────
 app.use((err, req, res, next) => {
-  console.error("❌ Unhandled error:", err.stack);
+  console.error("Unhandled error:", err.stack);
   res.status(500).json({ message: "An unexpected server error occurred." });
 });
 
@@ -54,12 +54,12 @@ app.use((err, req, res, next) => {
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
-    console.log("✅ MongoDB connected successfully");
+    console.log("MongoDB connected successfully");
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}`);
     });
   })
   .catch((err) => {
-    console.error("❌ MongoDB connection failed:", err.message);
+    console.error("MongoDB connection failed:", err.message);
     process.exit(1);
   });

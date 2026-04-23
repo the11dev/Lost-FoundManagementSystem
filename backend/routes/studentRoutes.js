@@ -25,10 +25,10 @@ router.post("/register", async (req, res) => {
     const student = new Student({ name, email, password: hashedPassword });
     await student.save();
 
-    console.log(`✅ New student registered: ${email}`);
+    console.log(`New student registered: ${email}`);
     return res.status(201).json({ message: "Registration successful! Please log in." });
   } catch (error) {
-    console.error("❌ Register error:", error.message);
+    console.error("Register error:", error.message);
 
     // Duplicate email (MongoDB error code 11000)
     if (error.code === 11000) {
@@ -66,7 +66,7 @@ router.post("/login", async (req, res) => {
       { expiresIn: "1d" }
     );
 
-    console.log(`✅ Student logged in: ${email}`);
+    console.log(`Student logged in: ${email}`);
 
     return res.status(200).json({
       message: "Login successful!",
@@ -78,7 +78,7 @@ router.post("/login", async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("❌ Login error:", error.message);
+    console.error("Login error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });
@@ -94,10 +94,10 @@ router.get("/dashboard", authMiddleware, async (req, res) => {
       return res.status(404).json({ message: "Student not found." });
     }
 
-    console.log(`📋 Dashboard accessed by: ${student.email}`);
+    console.log(`Dashboard accessed by: ${student.email}`);
     return res.status(200).json({ student });
   } catch (error) {
-    console.error("❌ Dashboard error:", error.message);
+    console.error("Dashboard error:", error.message);
     return res.status(500).json({ message: "Server error. Please try again." });
   }
 });
